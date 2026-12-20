@@ -1,0 +1,39 @@
+PROJECT 3 - BRD CRITIC
+Step: Day 5 - Prompt 1 (conflicts)
+Prompt: "Find conflicting requirements in this BRD. Cite the section for every conflict and explain the delivery risk."
+
+--- NOTEBOOKLM RESPONSE (original wording) ---
+
+The Business Requirements Document (BRD) contains several conflicting requirements across its sections, creating key risks for software delivery:
+
+1. End-to-End Automation vs. Manual Ticket Closure
+- Conflicting Sections: Section 1 (Purpose) defines the project objective as automating the customer refund process. In contrast, Section 3 (Scope), Section 4 (Stakeholders and users) and Section 5 (BR-04) mandate that a Support Agent manually closes the ticket after the refund is completed.
+- Delivery Risk: Introducing a manual ticket closure step breaks end-to-end automation and creates human operational bottlenecks. If support agents delay closing tickets, customer notifications (BR-05) will be delayed, directly failing the core objective of reducing overall refund turnaround time (Section 2).
+
+2. Rapid Processing Objective vs. Undefined Manual Finance Approvals
+- Conflicting Sections: Section 2 (Business objective) and Section 5 (BR-02) state that refunds should be processed quickly to reduce turnaround time. However, Section 3 (Scope), Section 4 (Stakeholders) and Section 5 (BR-03) stipulate that the Finance Team must approve "high-value refunds", without defining the monetary threshold or an approval SLA.
+- Delivery Risk: Developers cannot write automated business rules without a specified financial threshold. High-value refund requests will sit in unmanaged manual queues, prolonging transaction times and negatively impacting the customer satisfaction metric (Section 6).
+
+3. Unrestricted Customer Submissions vs. Out-of-Scope Partial Refunds
+- Conflicting Sections: Section 5 (BR-01) allows customers to raise refund requests without qualification. However, Section 3 (Scope) explicitly places partial refunds out of scope.
+- Delivery Risk: Because there are no validation rules specified to detect or reject partial refund requests, the system may crash on unexpected input data or incorrectly process full refunds for partial claims. This poses a financial leakage risk and threatens customer satisfaction (Section 6).
+
+4. Automated Notifications vs. Manual Support Triggers
+- Conflicting Sections: Section 5 (BR-05) requires the system to send notifications, whereas Section 5 (BR-04) states that Support Agents close tickets after refunds. The document leaves it ambiguous whether notifications are triggered automatically by the payment gateway or manually upon agent ticket closure.
+- Delivery Risk: Engineering teams may implement notification triggers incorrectly, either sending confirmation emails before funds actually clear or withholding notifications until a support agent manually updates the ticket status hours later.
+
+--- MY VERDICTS (added after checking against the BRD) ---
+
+1. Automation vs manual closure: OVERSTATED. Reclassify as an ambiguity.
+   Reason: BR-04 says support "can" close the ticket. That is permissive, not a mandatory manual step. The conflict only exists if closure is assumed to be manual.
+
+2. Rapid processing vs undefined Finance approval: VALID.
+   Reason: Section 2 and BR-02 say "quickly". BR-03 requires Finance approval for "high-value" refunds, with no threshold or approval window.
+
+3. Partial refunds vs unrestricted submissions: NOT SUPPORTED AS A CONFLICT. Reclassify as a scope gap.
+   Reason: BR-01 lets customers request refunds, and partial refunds are out of scope. Those do not contradict each other. The real gap is that the BRD does not say what happens when a partial refund is requested. The "crash" and "financial leakage" risks are speculation, not findings from the text.
+
+4. Notifications vs manual triggers: VALID as a missing rule. Reword as "notification trigger is undefined".
+   Reason: BR-05 says the system sends notifications but never states the trigger. Calling it a conflict with BR-04 overstates the case.
+
+Result: 2 valid, 2 reworded (1 ambiguity, 1 missing rule), 1 scope gap.

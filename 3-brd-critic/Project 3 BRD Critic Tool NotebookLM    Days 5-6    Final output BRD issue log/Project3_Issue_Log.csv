@@ -1,0 +1,14 @@
+ID,Issue,Type,BRD location,Priority,Stakeholder question,Status
+I-01,'Reduce' and 'quickly' are not measurable,Untestable,Section 2; BR-02,High,What is the baseline and target refund processing time?,Open
+I-02,'High-value' has no amount threshold,Missing rule,Section 3; Section 4; BR-03,High,"Above what amount, in which currency, must Finance approve?",Open
+I-03,No time limit for Finance to act on approvals,Missing rule,BR-03,High,"How long may Finance take to approve or reject, and what happens if they don't?",Open
+I-04,"Notification trigger, recipient and channel undefined",Missing rule,BR-05,High,"Which events notify whom, through which channel?",Open
+I-05,Customer eligibility window missing,Missing rule,BR-01,Medium,How many days after purchase can a customer request a refund?,Open
+I-06,Ticket closure: trigger and timeline undefined; manual or automatic unclear,Ambiguity,BR-04; Section 4,Medium,"Is closure automatic on gateway confirmation, or does an agent close it? Within what time?",Open
+I-07,Partial-refund requests have no defined handling,Scope gap,Section 3; BR-01,Medium,What happens if a customer asks for less than the full amount?,Open
+I-08,'Improve customer satisfaction' has no baseline or method,Untestable,Section 6,Medium,"How is satisfaction measured, and what counts as improvement?",Open
+I-09,Currency not defined,Missing rule,Whole document,Medium,Which currency do all amounts use?,Open
+I-10,No audit trail requirement,Missing rule,Whole document,Medium,"What must be logged for each refund, and who reviews it?",Open
+I-11,No payment gateway failure handling,Missing rule,BR-02; BR-04,Medium,What happens if the gateway fails or times out?,Open
+I-12,No duplicate refund prevention,Missing rule,BR-01,Medium,How is a second request for the same order blocked?,Open
+I-13,Support agent's role in initiating requests is unclear,Ambiguity,Section 4; BR-01,Low,Can agents raise refunds on behalf of customers?,Open

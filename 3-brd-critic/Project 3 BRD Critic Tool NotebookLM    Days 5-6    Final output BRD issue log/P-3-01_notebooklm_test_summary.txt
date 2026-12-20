@@ -1,0 +1,11 @@
+PROJECT 3 - BRD CRITIC
+Step: Day 4 source check (NotebookLM)
+Prompt: "Summarise this BRD in three sentences."
+
+NotebookLM response (from screenshot):
+"This draft Business Requirements Document outlines the project to automate the customer refund process with the primary objective of reducing refund turnaround time and improving customer satisfaction. The scope covers end-to-end refund requests, processing, Finance team approval for high-value refunds, system notifications, and ticket closure, while partial refunds are explicitly out of scope. Core requirements mandate that customers can submit requests, Finance approves high-value transactions, and Support agents close tickets once processing completes."
+
+Verdict:
+- Source loaded correctly. Summary matches the BRD.
+- Note: the summary merges "Reduce refund time" (objective) and "Improve customer satisfaction" (success metric) into one sentence. Keep this in mind when checking Prompt 3.
+- Citation check: [pending - record whether citation 1 and 2 open the correct BRD sections]

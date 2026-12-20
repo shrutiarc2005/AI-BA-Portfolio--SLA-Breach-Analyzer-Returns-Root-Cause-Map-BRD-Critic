@@ -1,0 +1,35 @@
+PROJECT 3 - BRD CRITIC
+Step: Day 5 - Prompt 2 (missing business rules)
+Prompt: "Find missing business rules. Check approval thresholds, timelines, exception handling, user roles, notifications, audit trail and reporting."
+
+--- NOTEBOOKLM RESPONSE (summary of original wording; example values kept as written) ---
+
+1. Approval thresholds: no monetary threshold defined (example given: refunds over GBP 500 need Finance approval); no tiered approvals (example: Tier 1 Finance vs CFO); no auto-approval threshold for low-value refunds.
+
+2. Timelines and SLAs: no target processing SLA (example: 2 business days); no Finance approval window (example: 24 hours); no customer eligibility window (example: 30 days from invoice date).
+
+3. Exception handling: no payment gateway failure handling (retry, fallback); no rule for expired or closed payment methods; no duplicate prevention; no rejection workflow to tell customers why a refund was denied.
+
+4. User roles and permissions: no role-based access control rules; unclear whether support agents can initiate requests on a customer's behalf; no separation of duties (the initiator cannot approve).
+
+5. Notifications: no event triggers defined (example: Request Received, Under Finance Review, Approved/Rejected, Payment Dispatched); no channels or recipients defined (Email, SMS, In-App; Customer, Agent, Finance Queue); no message templates or reference numbers.
+
+6. Audit trail and governance: no requirement for immutable activity logs; no rule for timestamps, user IDs and gateway transaction IDs.
+
+7. Reporting and analytics: no operational dashboards (queues, bottlenecks, resolution times); no daily financial reconciliation against payment gateway settlement logs.
+
+--- MY VERDICTS ---
+
+Categories: VALID. Each gap listed is genuinely absent from the BRD.
+
+Example values: NOT FINDINGS. The figures (GBP 500, 2 business days, 24 hours, 30 days) are illustrations, not content from the BRD. Do not copy them into the issue log as if they came from the document.
+
+Currency: the BRD states no currency. The response used GBP in its examples, while our other materials use INR. Record "currency not defined" as a missing rule. Do not choose one.
+
+Items to add to the issue log, not in NotebookLM's list or not stated clearly:
+- Currency not defined (added)
+- Audit trail missing (confirmed)
+
+Items I did NOT carry forward as findings: tiered CFO approval and separation of duties are good ideas, but they are proposals, not gaps in the BRD. Keep them as optional stakeholder questions.
+
+Result: 7 categories valid. Example figures rejected. 1 gap added (currency).

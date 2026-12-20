@@ -1,0 +1,47 @@
+PROJECT 3 - BRD CRITIC
+Step: Day 6 - Prompt 3 (vague or untestable words)
+Prompt: "Find vague or untestable words such as quickly, high-value, improve and should. Rewrite each requirement in testable language."
+
+--- NOTEBOOKLM RESPONSE (original rewrites, with invented values kept as written) ---
+
+1. "Reduce" and "quickly" (Section 2; BR-02)
+- Objective rewrite: "Reduce mean refund processing turnaround time from 5 business days to under 2 hours post-deployment."
+- BR-02 rewrite: "The system shall process and submit all standard full refund requests to the payment gateway within 2 hours of customer submission."
+
+2. "high-value" (Section 3, Section 4, BR-03)
+- BR-03 rewrite: "The system shall automatically route any refund request exceeding GBP 500.00 to the Finance approval queue, requiring explicit Finance authorization before executing the transaction."
+
+3. "can" and "after refund" (BR-01, BR-04)
+- BR-01 rewrite: "The system shall allow authenticated customers to submit a full refund request for valid orders placed within the previous 30 days via the self-service portal."
+- BR-04 rewrite: "The system shall automatically update the support ticket status to 'Closed' within 5 minutes of receiving payment gateway confirmation of successful refund completion."
+
+4. "should" and "notifications" (BR-05)
+- BR-05 rewrite: "The system shall send an automated email notification containing a transaction reference number to the customer within 60 seconds of refund request submission and final completion."
+
+5. "Improve" (Section 6)
+- Success metric rewrite: "Achieve a post-refund Customer Satisfaction (CSAT) survey score of at least 85% within 90 days of production deployment."
+
+--- MY VERDICTS ---
+
+Diagnoses (why each word is untestable): VALID, all five.
+
+Rewrites: the structure is useful, but the values are invented and must not be used.
+- 5 business days, under 2 hours: invented baseline and target.
+- GBP 500.00: invented threshold. The BRD gives no amount and no currency.
+- 30 days, 5 minutes: invented eligibility window and closure time.
+- "via the self-service portal": not in the BRD.
+- 60 seconds, email channel: invented timing. The BRD names no channel.
+- 85% CSAT, 90 days: invented target. The BRD does not define CSAT.
+
+Also: "should" is weaker than "shall" in requirements writing. The response presents this as its own rule. It is a standard convention, so the point holds.
+
+Replacement rewrites (decisions left as brackets, to be set by stakeholders):
+- Objective: Reduce average refund processing time from [baseline] to [target] within [period], measured as [start event] to [end event].
+- BR-01: Authenticated customers shall submit a refund request for an order placed within [eligibility window] of the order date, through [channel].
+- BR-02: The system shall submit a standard full refund to the payment gateway within [time limit] of the request being approved.
+- BR-03: The system shall route refund requests above [threshold amount, currency] to the Finance approval queue, shall not submit the refund to the gateway until Finance approves, and shall escalate to [role] if no decision is made within [approval window].
+- BR-04: The system shall set the ticket status to 'Closed' within [time limit] of receiving gateway confirmation that the refund succeeded.
+- BR-05: The system shall send a [notification type] to [recipient] through [channel] when [trigger event] occurs.
+- Success metric: Achieve a Customer Satisfaction score of [target] measured by [survey method] over [period] after deployment.
+
+Result: 5 diagnoses accepted. 7 rewrite values rejected as invented. Replaced with bracketed decisions.

@@ -1,0 +1,41 @@
+PROJECT 3 - BRD CRITIC
+Step: Optional follow-up prompts (after Prompt 3)
+Prompts used: "Draft complete user stories for these requirements" and "What assumptions should we document in section 7?"
+
+--- NOTEBOOKLM RESPONSE (original wording, summarised) ---
+
+USER STORIES
+Story 1 - Customer refund request submission: raise a request via [submission channel]; subject to [eligibility criteria]; partial refund requests are blocked (out of scope). Cites Section 3, Section 4, BR-01.
+Story 2 - Automated refund processing: process requests within [target processing time limit]; meet [processing SLA]. Cites Section 2, BR-02.
+Story 3 - High-value refund approval: requests at or above [threshold] route to the Finance queue; requests below [threshold] bypass Finance approval; Finance review within [approval SLA]. Cites Section 3, Section 4, BR-03.
+Story 4 - Ticket closure: support agents are prompted to close the ticket on [refund completion event]; closure within [ticket closure timeline]. Cites Section 3, Section 4, BR-04.
+Story 5 - System notifications: send via [channel] at [lifecycle triggers] to [recipient roles]. Cites Section 3, BR-05.
+
+SECTION 7 ASSUMPTIONS
+1. High-value threshold: assumed "high-value" means above [threshold and currency], requiring Finance sign-off.
+2. Turnaround: assumed "processed quickly" means end-to-end execution within [target turnaround] from submission.
+3. Notifications: assumed dispatch to [recipient roles] via [channel] at [trigger events].
+4. Ticket closure: assumed support agents manually set status to Closed within [time limit] after automated gateway confirmation.
+5. Eligibility: assumed customers may request only full refunds for purchases within [eligibility timeframe]; the system rejects partial refund attempts.
+6. Governance: assumed deployment depends on sign-off from the Business owner, Finance and Support representatives listed in Section 8.
+
+--- MY VERDICTS (checked against the BRD) ---
+
+STORY 1: VALID with one edit. "Partial refund requests are blocked" is an inference from Section 3 (out of scope). The BRD does not say partial requests must be blocked. Keep as a proposal to confirm (see issue I-07).
+
+STORY 2: VALID. The bracketed time limit matches the open decision in I-01.
+
+STORY 3: MOSTLY VALID, one problem. "Requests below the threshold bypass Finance approval" is not in the BRD. BR-03 only says Finance approves high-value refunds. Whether low-value refunds bypass Finance is a decision (it is the auto-approval question from the roadmap). Mark it as an open decision, not a requirement.
+
+STORY 4: OVERSTATED. "Support agents shall be prompted to close the ticket" adds a prompt design the BRD does not describe. BR-04 says support "can" close the ticket, and whether closure is manual or automatic is open issue I-06. Do not write this as a requirement until that is decided.
+
+STORY 5: VALID. Matches BR-05 and the open trigger, channel and recipient decisions (I-04).
+
+SECTION 7 ASSUMPTION 1 (threshold): VALID as a placeholder. Keep the bracket.
+SECTION 7 ASSUMPTION 2 (turnaround): VALID as a placeholder. Keep the bracket.
+SECTION 7 ASSUMPTION 3 (notifications): VALID as a placeholder. Keep the bracket.
+SECTION 7 ASSUMPTION 4 (ticket closure): NOT ACCEPTABLE AS STATED. It assumes the manual closure model, which is the unresolved question in I-06. Rewrite as: "Ticket closure model (manual or automatic) is to be confirmed. Options: [option A], [option B]."
+SECTION 7 ASSUMPTION 5 (eligibility): VALID as a placeholder. "System rejects partial refund attempts" is still a proposal (I-07); mark it as such.
+SECTION 7 ASSUMPTION 6 (governance): VALID. Sign-off dependency is a reasonable assumption for a draft BRD. Label it as a proposed assumption.
+
+RESULT: 6 valid or valid-with-placeholder. 2 overstated (Story 3 bypass, Story 4 prompt). 1 section 7 assumption (item 4) assumes an unresolved decision and must be reworded.
